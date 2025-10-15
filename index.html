@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronômetro de Contagem Regressiva</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e6e5f5, #fff0f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      color: #121b6d;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 2rem;
+      color: #5c3f91;
+    }
+
+    .countdown-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 300px;
+    }
+
+    .event {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .event:hover {
+      transform: scale(1.03);
+    }
+
+    .event h2 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #24327e;
+    }
+
+    .timer {
+      font-size: 1.3rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      color: #1c148d;
+    }
+  </style>
+</head>
+<body>
+  <h1>Contagem Regressiva ✨</h1>
+  <div class="countdown-container">
+    <div class="event">
+      <h2>🏫 Fim das Aulas</h2>
+      <div class="timer" id="aulas"></div>
+    </div>
+    <div class="event">
+      <h2>🎂 Meu Aniversário (18 anos)</h2>
+      <div class="timer" id="nath"></div>
+    </div>
+    <div class="event">
+      <h2>🎉 Aniversário do Guilherme (18 anos)</h2>
+      <div class="timer" id="gui"></div>
+    </div>
+  </div>
+
+  <script>
+    function atualizarContagem(id, dataAlvo) {
+      const elemento = document.getElementById(id);
+      const agora = new Date().getTime();
+      const distancia = new Date(dataAlvo).getTime() - agora;
+
+      if (distancia < 0) {
+        elemento.innerHTML = "🎊 Chegou o dia!";
+        return;
+      }
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+      elemento.innerHTML = `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+    }
+
+    function iniciarContagem() {
+      atualizarContagem("aulas", "Dec 18, 2025 00:00:00");
+      atualizarContagem("nath", "Jan 21, 2026 00:00:00");
+      atualizarContagem("gui", "Dec 11, 2025 00:00:00");
+    }
+
+    setInterval(iniciarContagem, 1000);
+  </script>
+</body>
+</html>
